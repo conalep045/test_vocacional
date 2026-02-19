@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Descubre tu Futuro en 3 Minutos 🚀</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(145deg, #1e2b5e 0%, #7b2cbf 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      margin: 0;
+      animation: fondoAnim 12s infinite alternate ease-in-out;
+    }
+
+    @keyframes fondoAnim {
+      0% { background: linear-gradient(145deg, #1e2b5e, #7b2cbf); }
+      50% { background: linear-gradient(145deg, #0f4c5c, #b5179e); }
+      100% { background: linear-gradient(145deg, #3a0ca3, #f72585); }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 48px;
+      padding: 24px 20px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: all 0.3s;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      text-align: center;
+      color: white;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .progreso-container {
+      background: rgba(0,0,0,0.3);
+      height: 20px;
+      border-radius: 40px;
+      margin: 20px 0 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .barra-progreso {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f9c74f, #f9844a, #f94144);
+      border-radius: 40px;
+      transition: width 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      box-shadow: 0 0 15px #ffb703;
+    }
+
+    .contador-pregunta {
+      text-align: right;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 5px black;
+    }
+
+    .pregunta-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      padding: 28px 18px;
+      border-radius: 36px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.4), inset 0 0 0 2px white;
+      margin-bottom: 24px;
+      transform: scale(1);
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+
+    .pregunta-texto {
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #1b1b3a;
+      margin-bottom: 24px;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .opciones-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .opcion-btn {
+      background: white;
+      border: none;
+      border-radius: 100px;
+      padding: 18px 18px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 6px 0 #b8c7d1, 0 12px 20px rgba(0,0,0,0.2);
+      transition: all 0.08s linear;
+      border: 2px solid rgba(255,255,255,0.8);
+      color: #0d1b2a;
+      cursor: pointer;
+      width: 100%;
+      line-height: 1.2;
+    }
+
+    .opcion-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #9aaeb9, 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    .opcion-emoji {
+      font-size: 2.2rem;
+      min-width: 50px;
+      text-align: center;
+      filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.2));
+    }
+
+    .pantalla-resultado {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(15px);
+      border-radius: 48px;
+      padding: 28px 18px;
+      color: #0b1b33;
+      box-shadow: 0 30px 40px black;
+      border: 3px solid gold;
+      animation: aparecer 0.5s;
+    }
+
+    @keyframes aparecer {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .area-titulo {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #f72585, #b5179e, #480ca8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .descripcion-area {
+      font-size: 1.2rem;
+      background: #4361ee;
+      color: white;
+      padding: 15px;
+      border-radius: 50px;
+      margin: 15px 0;
+      text-align: center;
+      font-weight: 500;
+      box-shadow: inset 0 -3px 0 #3a0ca3;
+    }
+
+    .carreras-sugeridas {
+      background: #f8f9fa;
+      border-radius: 32px;
+      padding: 20px;
+      margin: 15px 0;
+      border-left: 10px solid #f72585;
+    }
+
+    .carreras-sugeridas h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carreras-sugeridas ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .carreras-sugeridas li {
+      background: white;
+      padding: 12px 6px;
+      border-radius: 40px;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: 0 4px 0 #dad7cd;
+      font-size: 0.95rem;
+      border: 1px solid #b8c7d1;
+    }
+
+    .frase-motivadora {
+      background: #ffb703;
+      color: #023047;
+      padding: 20px;
+      border-radius: 60px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 20px 0;
+      box-shadow: 0 8px 0 #fb8500;
+    }
+
+    .botones-accion {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .btn {
+      background: white;
+      border: none;
+      border-radius: 60px;
+      padding: 16px 22px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 0 #adb5bd;
+      cursor: pointer;
+      transition: 0.07s linear;
+      border: 2px solid white;
+      flex: 1 1 auto;
+      min-width: 140px;
+    }
+
+    .btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 1px 0 #868e96;
+    }
+
+    .btn-pdf {
+      background: #06d6a0;
+      color: #1b2b42;
+      box-shadow: 0 6px 0 #118ab2;
+    }
+
+    .btn-reintentar {
+      background: #ffbe0b;
+      color: #3b1e32;
+      box-shadow: 0 6px 0 #e36414;
+    }
+
+    .qr-mensaje {
+      text-align: center;
+      margin-top: 30px;
+      background: rgba(255,255,255,0.2);
+      padding: 16px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: 2px dashed white;
+      letter-spacing: 0.5px;
+    }
+
+    .oculto { display: none; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container" id="appContainer">
+    <h1>🚀 Descubre tu futuro <br>en 3 min</h1>
+
+    <!-- vista test -->
+    <div id="testView">
+      <div class="progreso-container">
+        <div class="barra-progreso" id="barraProgreso" style="width: 10%;"></div>
+      </div>
+      <div class="contador-pregunta" id="contadorPregunta">1 / 10</div>
+
+      <div id="preguntaActual" class="pregunta-card">
+        <!-- js llena acá -->
+      </div>
+    </div>
+
+    <!-- vista resultado (oculta al inicio) -->
+    <div id="resultView" class="pantalla-resultado oculto"></div>
+
+    <!-- Mensaje siempre visible -->
+    <div class="qr-mensaje" id="qrMsg">
+      📲 Comparte este test: "Descubre tu futuro en 3 minutos 🚀"
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- CONFIGURACIÓN DE PREGUNTAS (10 dinámicas) ----------
+      const areas = ['Tecnología 💻', 'Salud 🩺', 'Arte y Diseño 🎨', 'Negocios 💼', 'Ciencias 🔬', 'Educación 👩‍🏫', 'Deportes 🏅'];
+      // asignaremos puntos a cada área según respuesta (índice 0..6)
+
+      const preguntas = [
+        {
+          texto: "¿Qué actividad disfrutas más?",
+          opciones: [
+            { texto: "Resolver problemas o usar tecnología", emoji: "💻", puntajes: [3,0,0,0,1,0,0] },
+            { texto: "Dibujar, crear o diseñar", emoji: "🎨", puntajes: [0,0,3,0,0,0,0] },
+            { texto: "Ayudar a otras personas", emoji: "🤝", puntajes: [0,2,0,0,0,2,0] },
+            { texto: "Organizar eventos o vender ideas", emoji: "💼", puntajes: [0,0,0,3,0,0,0] }
+          ]
+        },
+        {
+          texto: "En equipo, tú eres quien:",
+          opciones: [
+            { texto: "Busca soluciones lógicas", emoji: "🔍", puntajes: [2,0,0,0,2,0,0] },
+            { texto: "Propone ideas creativas", emoji: "💡", puntajes: [0,0,3,0,0,0,0] },
+            { texto: "Apoya y escucha", emoji: "🫶", puntajes: [0,2,0,0,0,2,0] },
+            { texto: "Lidera y organiza", emoji: "📋", puntajes: [0,0,0,3,0,1,0] }
+          ]
+        },
+        {
+          texto: "¿Qué video te llama más la atención?",
+          opciones: [
+            { texto: "Experimentos científicos", emoji: "🔬", puntajes: [0,0,0,0,3,0,0] },
+            { texto: "Tutorial de diseño", emoji: "🎨", puntajes: [0,0,3,0,0,0,0] },
+            { texto: "Cómo funciona el cuerpo humano", emoji: "🩺", puntajes: [0,3,0,0,1,0,0] },
+            { texto: "Cómo ganar dinero", emoji: "💰", puntajes: [0,0,0,3,0,0,0] }
+          ]
+        },
+        {
+          texto: "¿Qué harías un sábado libre?",
+          opciones: [
+            { texto: "Programar o armar algo", emoji: "🖥️", puntajes: [3,0,0,0,1,0,0] },
+            { texto: "Practicar un deporte", emoji: "⚽", puntajes: [0,0,0,0,0,0,3] },
+            { texto: "Ir a un museo o teatro", emoji: "🎭", puntajes: [0,0,2,0,0,1,0] },
+            { texto: "Ayudar en una causa social", emoji: "❤️", puntajes: [0,1,0,0,0,2,0] }
+          ]
+        },
+        {
+          texto: "¿Qué se te da mejor?",
+          opciones: [
+            { texto: "Matemáticas o lógica", emoji: "🧮", puntajes: [2,0,0,1,2,0,0] },
+            { texto: "Dibujar o manualidades", emoji: "✏️", puntajes: [0,0,3,0,0,0,0] },
+            { texto: "Deportes o actividad física", emoji: "🏋️", puntajes: [0,0,0,0,0,0,3] },
+            { texto: "Hablar en público", emoji: "🗣️", puntajes: [0,0,0,2,0,2,0] }
+          ]
+        },
+        {
+          texto: "¿Qué aplicación te gusta más?",
+          opciones: [
+            { texto: "Juegos de estrategia", emoji: "♟️", puntajes: [2,0,0,1,1,0,0] },
+            { texto: "Edición de fotos/video", emoji: "🎬", puntajes: [0,0,3,0,0,0,0] },
+            { texto: "Salud y ejercicios", emoji: "🏃", puntajes: [0,1,0,0,0,0,2] },
+            { texto: "Tiendas o finanzas", emoji: "📊", puntajes: [0,0,0,3,0,0,0] }
+          ]
+        },
+        {
+          texto: "¿Qué asignatura se te hace más fácil?",
+          opciones: [
+            { texto: "Ciencias naturales", emoji: "🧪", puntajes: [0,1,0,0,3,0,0] },
+            { texto: "Artes o música", emoji: "🎵", puntajes: [0,0,3,0,0,0,0] },
+            { texto: "Educación física", emoji: "🤸", puntajes: [0,0,0,0,0,0,3] },
+            { texto: "Historia o lengua", emoji: "📖", puntajes: [0,0,0,0,0,2,0] }
+          ]
+        },
+        {
+          texto: "¿Qué te gustaría inventar?",
+          opciones: [
+            { texto: "Un robot o app", emoji: "🤖", puntajes: [3,0,0,0,1,0,0] },
+            { texto: "Un medicamento nuevo", emoji: "💊", puntajes: [0,3,0,0,1,0,0] },
+            { texto: "Una obra de arte", emoji: "🖼️", puntajes: [0,0,3,0,0,0,0] },
+            { texto: "Un negocio innovador", emoji: "🏢", puntajes: [0,0,0,3,0,0,0] }
+          ]
+        },
+        {
+          texto: "¿Cómo prefieres ayudar?",
+          opciones: [
+            { texto: "Enseñando a otros", emoji: "👩‍🏫", puntajes: [0,0,0,0,0,3,0] },
+            { texto: "Curando a alguien", emoji: "🩺", puntajes: [0,3,0,0,0,1,0] },
+            { texto: "Diseñando algo útil", emoji: "📐", puntajes: [0,0,2,0,0,0,0] },
+            { texto: "Entrenando un equipo", emoji: "🏆", puntajes: [0,0,0,0,0,0,3] }
+          ]
+        },
+        {
+          texto: "¿Qué te hace más curios@?",
+          opciones: [
+            { texto: "La inteligencia artificial", emoji: "🧠", puntajes: [3,0,0,0,1,0,0] },
+            { texto: "El cuerpo humano", emoji: "🫀", puntajes: [0,3,0,0,1,0,0] },
+            { texto: "La moda o tendencias", emoji: "👗", puntajes: [0,0,2,1,0,0,0] },
+            { texto: "Cómo crear mi propia empresa", emoji: "🚀", puntajes: [0,0,0,3,0,1,0] }
+          ]
+        }
+      ];
+
+      // Puntajes acumulados por área (orden de areas)
+      let puntajes = [0,0,0,0,0,0,0];
+      let preguntaIndex = 0; // 0..9
+      const totalPreguntas = preguntas.length;
+
+      // Elementos DOM
+      const testView = document.getElementById('testView');
+      const resultView = document.getElementById('resultView');
+      const barraProgreso = document.getElementById('barraProgreso');
+      const contadorPregunta = document.getElementById('contadorPregunta');
+      const preguntaActualDiv = document.getElementById('preguntaActual');
+      const qrMsg = document.getElementById('qrMsg');
+
+      // Función para sonido simple (Web Audio API)
+      function playClickSound() {
+        try {
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const oscillator = audioCtx.createOscillator();
+          const gainNode = audioCtx.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.value = 800;
+          gainNode.gain.value = 0.1;
+          oscillator.connect(gainNode).connect(audioCtx.destination);
+          oscillator.start();
+          oscillator.stop(audioCtx.currentTime + 0.1);
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) { /* falla silenciosa */ }
+      }
+
+      // Renderiza pregunta actual
+      function mostrarPregunta() {
+        if (preguntaIndex >= totalPreguntas) {
+          mostrarResultado();
+          return;
+        }
+
+        const p = preguntas[preguntaIndex];
+        let html = `<div class="pregunta-texto">${p.texto}</div>`;
+        html += '<div class="opciones-grid">';
+        p.opciones.forEach((opc, idx) => {
+          html += `
+            <button class="opcion-btn" data-opcion="${idx}">
+              <span class="opcion-emoji">${opc.emoji}</span>
+              <span>${opc.texto}</span>
+            </button>
+          `;
+        });
+        html += '</div>';
+        preguntaActualDiv.innerHTML = html;
+
+        // Actualizar barra y contador
+        const progreso = ((preguntaIndex) / totalPreguntas) * 100;
+        barraProgreso.style.width = progreso + '%';
+        contadorPregunta.innerText = (preguntaIndex+1) + ' / ' + totalPreguntas;
+
+        // Asignar eventos a botones con sonido y animación suave
+        document.querySelectorAll('.opcion-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playClickSound();
+
+            const opcionIdx = parseInt(btn.dataset.opcion);
+            const opcionData = p.opciones[opcionIdx];
+            for (let i = 0; i < areas.length; i++) {
+              puntajes[i] += opcionData.puntajes[i] || 0;
+            }
+
+            preguntaActualDiv.style.opacity = '0.5';
+            preguntaActualDiv.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+              preguntaIndex++;
+              mostrarPregunta();
+              preguntaActualDiv.style.opacity = '1';
+              preguntaActualDiv.style.transform = 'scale(1)';
+            }, 150);
+          });
+        });
+      }
+
+      // Determina área máxima (primer máximo)
+      function calcularAreaMaxima() {
+        let maxValor = Math.max(...puntajes);
+        if (maxValor === 0) return 0;
+        return puntajes.indexOf(maxValor);
+      }
+
+      function mostrarResultado() {
+        testView.classList.add('oculto');
+        resultView.classList.remove('oculto');
+        qrMsg.style.marginTop = '20px';
+
+        const idxArea = calcularAreaMaxima();
+        const areaNombre = areas[idxArea];
+        const areaLimpia = areaNombre.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '').trim();
+
+        const descripciones = {
+          'Tecnología': 'Te encanta innovar, construir y entender sistemas lógicos. El mundo digital te espera.',
+          'Salud': 'Tu vocación es cuidar y sanar. Tienes empatía y curiosidad por el cuerpo humano.',
+          'Arte y Diseño': 'Ves el mundo con creatividad. Tu imaginación puede transformar realidades.',
+          'Negocios': 'Tienes visión y liderazgo. Sabes organizar y detectar oportunidades.',
+          'Ciencias': 'Te apasiona descubrir, experimentar y entender las leyes de la naturaleza.',
+          'Educación': 'Disfrutas compartir conocimiento y guiar a otros. La docencia es tu don.',
+          'Deportes': 'Tu energía y disciplina te llevan al logro físico y al trabajo en equipo.'
+        };
+        const desc = descripciones[areaLimpia] || '¡Tienes talentos únicos por descubrir!';
+
+        const carrerasMap = {
+          'Tecnología': ['Ing. Sistemas', 'Programación', 'Robótica', 'Ciberseguridad', 'Desarrollo Apps'],
+          'Salud': ['Medicina', 'Enfermería', 'Nutrición', 'Psicología', 'Fisioterapia'],
+          'Arte y Diseño': ['Diseño Gráfico', 'Arquitectura', 'Animación', 'Moda', 'Fotografía'],
+          'Negocios': ['Administración', 'Marketing', 'Economía', 'Finanzas', 'Emprendimiento'],
+          'Ciencias': ['Biología', 'Química', 'Física', 'Astronomía', 'Ciencias Ambientales'],
+          'Educación': ['Docencia', 'Pedagogía', 'Educación Infantil', 'Entrenador', 'Orientación'],
+          'Deportes': ['Entrenador', 'Fisioterapia deportiva', 'Nutrición deportiva', 'Psicología del deporte', 'Gestión deportiva']
+        };
+        let carreras = carrerasMap[areaLimpia] || ['Innovación', 'Liderazgo', 'Creatividad', 'Estrategia', 'Comunicación'];
+
+        const frases = {
+          'Tecnología': '⚡ El futuro es digital y tú puedes crearlo.',
+          'Salud': '🫀 Cuidar de otros es el acto más valiente.',
+          'Arte y Diseño': '🎨 Tu creatividad puede cambiar el mundo.',
+          'Negocios': '💼 El mundo necesita tus ideas y liderazgo.',
+          'Ciencias': '🔬 La ciencia es la poesía de la realidad.',
+          'Educación': '📚 Enseñar es dejar una huella imborrable.',
+          'Deportes': '🏅 El límite lo pones tú.'
+        };
+        const frase = frases[areaLimpia] || '✨ Tu potencial es infinito.';
+
+        // Botones: solo PDF y Reintentar (COMPARTIR ELIMINADO)
+        let html = `
+          <div class="area-titulo">${areaNombre}</div>
+          <div class="descripcion-area">${desc}</div>
+          <div class="carreras-sugeridas">
+            <h3>🎓 Carreras sugeridas</h3>
+            <ul>
+              ${carreras.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="frase-motivadora">${frase}</div>
+          <div class="botones-accion">
+            <button class="btn btn-pdf" id="pdfBtn">📥 Descargar PDF</button>
+            <button class="btn btn-reintentar" id="reintentarBtn">🔄 Reintentar</button>
+          </div>
+        `;
+
+        resultView.innerHTML = html;
+
+        document.getElementById('reintentarBtn').addEventListener('click', () => {
+          playClickSound();
+          reiniciarTest();
+        });
+
+        document.getElementById('pdfBtn').addEventListener('click', () => {
+          playClickSound();
+          const contenido = `🔮 RESULTADO TEST VOCACIONAL\n\nÁrea: ${areaNombre}\n${desc}\n\nCarreras sugeridas:\n- ${carreras.join('\n- ')}\n\n${frase}\n\nDescubre tu futuro en 3 min 🚀`;
+          const blob = new Blob([contenido], { type: 'text/plain' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'mi-futuro-vocacional.txt';
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+      }
+
+      function reiniciarTest() {
+        puntajes = [0,0,0,0,0,0,0];
+        preguntaIndex = 0;
+        testView.classList.remove('oculto');
+        resultView.classList.add('oculto');
+        mostrarPregunta();
+        qrMsg.style.marginTop = '30px';
+      }
+
+      mostrarPregunta();
+    })();
+  </script>
+</body>
+</html>
